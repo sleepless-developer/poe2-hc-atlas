@@ -28,6 +28,7 @@ edges = json.loads(grab(r"\],edges=(.*?);"))
 gates = dict(re.findall(r"(\w+):'([^']+)'", grab(r"const gate=\{(.*?)\};")))
 risk = set(json.loads(grab(r"const red=new Set\((\[.*?\])\)")))
 plans = json.loads(grab(r"const plans=(.*);"))
+wombs = json.loads(grab(r"const wombPaths=(.*);"))
 biomes = ast.literal_eval(grab(r"const bio=(.*);"))
 phases = re.findall(r'<option value="[1-6]">(\d+)–([^<]+)</option>', page)
 
@@ -64,7 +65,8 @@ h1,h2{font:normal clamp(30px,5vw,42px)/1.2 Georgia,serif;color:#f6d592}
 h2{border-top:2px solid #46615b;padding-top:24px;font-size:30px;margin-top:36px}
 h3{color:#99d8cc;font-size:20px;margin:1.5em 0 .3em}
 h4,p{margin:0}p{margin:.4em 0}small,.muted,footer{color:#c1d0cf;font-size:15px}
-article,.node{padding:14px 0;border-bottom:1px solid #304546;break-inside:avoid}
+article,.node,.birth{padding:14px 0;border-bottom:1px solid #304546;break-inside:avoid}
+.gJourney div{padding:5px 0}.gJourney b{display:inline-block;min-width:32px}
 article h3{margin:0}a{color:#8ce1cf;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0}
 .k,b,.choices b{color:#f6d592}.k,.choices{font-size:15px}.risk{color:#ffad90;font-size:15px}
 .callout,header{padding:16px;border-left:3px solid #dbb67a;background:#192929}header h1{margin:.3em 0}
@@ -121,6 +123,29 @@ for key, p in plans.items():
         out.append(node(key, i, n, prior(p["edges"], i, size), n[4] == 2, cond, n[7]))
     out.append('<nav class="back"><a href="#mechanics">Все механики ↑</a><a href="#top">К началу ↑</a></nav>')
 
+out.append(between('<div id="genesis">', '<div id="gBudget"'))
+out.append(between('<h3>Валюта · Lavish Wombgift</h3>', '<div id="gPlanner"')
+           .replace('Звезда обозначает утробу. На схеме показаны только нужные узлы.',
+                    'Для каждого шага указан номер уже взятого узла, от которого к нему можно пройти.'))
+assert set(wombs) == {"cat", "div", "ex"}
+for key, path in wombs.items():
+    assert len(path["nodes"]) == 15
+    coords = [path["root"]]
+    out.append(f'<h3 id="genesis-{key}">{escape(path["title"])}</h3><p>{escape(path["summary"])}</p>')
+    for number, (prev, x, y, ru, en, tip) in enumerate(path["nodes"], 1):
+        assert 0 <= prev < number and ru and en and tip
+        assert 25 < x < 535 and 25 < y < path["h"] - 25
+        assert all((x - a)**2 + (y - b)**2 > 50**2 for a, b in coords)
+        coords.append([x, y])
+        route = "От утробы" if prev == 0 else f"От № {prev}"
+        out.append(f'<div class="birth" id="genesis-{key}-{number}">'
+                   f'<h4>{number:02} · {escape(ru)}</h4><small>{escape(en)} · {route}</small>'
+                   f'<p>{escape(tip)}</p></div>')
+    out.append('<nav><a href="#genesis">К началу Дерева зарождения ↑</a></nav>')
+assert wombs["cat"]["nodes"][5][4] == "Complete Refinement"
+assert wombs["div"]["nodes"][9][4] == "Nurture Divinity"
+assert wombs["ex"]["nodes"][7][4] == "Riches Beget Riches"
+out.append(between('<p><b>Как читать Surpassing Chance.', '<h2 id="biomes">'))
 out.append('<h2 id="biomes">Биомы</h2>')
 for title, tip, nums in biomes:
     links = " · ".join(f'<a href="#core-{i}">№ {i}</a>' for i in nums)
@@ -135,10 +160,16 @@ for view in (page, text):
     main = view.split("<script>")[0]
     ids = re.findall(r' id="([^"]+)"', main)
     assert len(ids) == len(set(ids))
-    assert set(re.findall(r'href="#([^"]+)"', main)) <= set(ids)
+    # Mechanic names are routed by fromHash on the interactive page only.
+    anchors = set(ids)
+    if view is page:
+        assert "function fromHash()" in view
+        anchors.update(plans)
+    assert set(re.findall(r'href="#([^"]+)"', main)) <= anchors
     assert not re.search(r'file:|[A-Za-z]:[\\/]+Users|[a-zA-Z0-9_]+#\d{4}\b|<script\s+src=', view, re.I)
 assert text.count('class="node"') == 269 and "<script" not in text
+assert text.count('class="birth"') == 45 and 'id="gPlanner"' not in text
 if sys.argv[1:] == ["--write"]:
     reader.write_text(text, encoding="utf-8", newline="\n")
 assert reader.read_text(encoding="utf-8") == text, "Regenerate with python check.py --write"
-print("75 main nodes, 194 mechanic nodes, 8 biomes and all internal links verified.")
+print("75 main nodes, 194 mechanic nodes, 45 Genesis steps, 8 biomes and all internal links verified.")

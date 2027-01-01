@@ -11,9 +11,27 @@
 @media(max-width:1000px){#aTabs{grid-template-columns:repeat(3,1fr)}#aTabs small{min-height:0}}@media(max-width:820px){.aLayout{grid-template-columns:1fr}#aInfo{min-height:0}#aRows{max-height:255px}#aMap text{font-size:22px}#aIntro{grid-template-columns:1fr}#aPane{padding:12px}}@media(max-width:460px){#aTabs{grid-template-columns:repeat(2,1fr)}#aTabs button{padding:10px}#aTabs small{margin:2px 0}#aTabs b{font-size:15px}#areas .plot{padding:10px}#aInfo h3{font-size:18px}}@media print{#aRows{max-height:none;overflow:visible}.aLayout{display:block}#aTabs button:not([aria-pressed=true]),#aClear{display:none}#aTabs button{background:white}#aMap{max-height:540px}}
 .reader{margin-left:auto;color:#f6d592}html{scroll-padding-top:12px}body{overflow-wrap:anywhere}
 @media(max-width:1000px){.reader{margin-left:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#genesis{scroll-margin-top:12px;margin-top:28px;border-top:2px solid #41605b;overflow-wrap:anywhere}
+#genesis h3{margin-top:20px}#genesis article h3{margin-top:0;color:#edcb91}
+#genesis article p,#gHelp{font-size:14px}#genesis .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr))}
+.gJourney{display:flex;gap:8px;margin:13px 0;flex-wrap:wrap}.gJourney div{flex:1 1 115px;background:#1b2d2c;padding:10px 14px;font-size:14px;border-left:2px solid #84dabc}
+.gJourney b,#gTabs b,#gTabs small,#gHelp{display:block}.gJourney b{font:23px Georgia,serif;margin-bottom:5px}
+#gBudget{margin:16px 0}#gBudget .controls{gap:10px 18px;margin:0 0 12px}#gBudget label{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}#gCap{display:block;color:#91dbc7;font-weight:600;margin-bottom:4px}
+#gTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
+#gTabs button{padding:12px 16px;text-align:left;line-height:1.34}#gTabs button[aria-pressed=true]{background:#213935;border-color:#84dabc;box-shadow:inset 0 3px #84dabc}#gTabs small{margin-top:4px}
+.gLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start;margin:14px 0}
+#gMap{margin:10px auto;max-height:515px}#gMap text{font-weight:650;font-size:20px}#gMap g:focus-visible circle{stroke:white;stroke-width:4}
+#gInfo{min-height:155px}#gInfo h3{margin:0;color:#ffdb9f;font-size:20px}#gInfo p{font-size:15px;margin-top:8px}
+#gHelp{margin-top:10px}#gRows{margin-top:12px;max-height:290px;overflow:auto;position:relative;scrollbar-color:#486d67 #1a2a2b}
+#gRows button{width:100%;display:flex;gap:12px;align-items:center;background:none;border:0;border-bottom:1px solid #395151;text-align:left;font-size:14px}
+#gRows button[aria-current=step]{background:#29423f;box-shadow:inset 3px 0 #e9c27f}#gRows b{min-width:29px}#gRows small{display:block;font-size:12px}#gRows button[aria-pressed=true] b{color:#84dabc}#gRows button:hover{background:#304d47}
+#gGet{background:#27493f;border-color:#78b7a3}#gGet:disabled,#gNext:disabled{opacity:.6;cursor:default}
+@media(max-width:820px){.gLayout{grid-template-columns:minmax(0,1fr)}#gMap{max-height:385px}#gInfo{min-height:0}#gRows{max-height:230px}}
+@media(max-width:550px){#gTabs button{padding:10px 6px;font-size:13px}#gTabs small{display:none}#gTabs{gap:4px}.gJourney div{flex-basis:110px}#genesis .aTitle{flex-wrap:wrap}}
+@media print{#gMap{max-height:380px}#gRows{max-height:none;overflow:visible}#gBudget,#gTabs button[aria-pressed=false]{display:none}}
 </style></head><body><main>
 <header><div class="k">POE 2 · Conquerors of Wraeclast · Hardcore · 1.0.1</div><h1>Атлас для Hardcore</h1><p>От первой башни до Арбитра. Собери запас путевых камней, открой мастеров и выбери механику для фарма.</p></header>
-<nav><a href="#quests">Крепость</a><a href="#path">75 талантов</a><a href="#mechanics">6 механик</a><a href="#biomes">Биомы</a><a href="#masters">Три мастера</a><a href="#farm">Фарм</a><a href="#sources">Источники</a><a class="reader" href="guide.html">Текстовая версия ↗</a></nav>
+<nav><a href="#quests">Крепость</a><a href="#path">75 талантов</a><a href="#mechanics">6 механик</a><a href="#genesis">Дерево зарождения</a><a href="#biomes">Биомы</a><a href="#masters">Три мастера</a><a href="#farm">Фарм</a><a href="#sources">Источники</a><a class="reader" href="guide.html">Текстовая версия ↗</a></nav>
 <noscript><p class="callout"><a href="guide.html">Открыть все 269 узлов без JavaScript</a></p></noscript>
 <section><article><div class="k">Первое очко Хильды</div><h3>Mighty Prey · Могучая добыча</h3><p>Даёт 25% шанс усилить босса. Могучий босс может дать камень на тир выше. Перед опасным боссом отключи эту опцию.</p></article>
 <article><div class="k">Первые 10 очков Атласа</div><h3>Три узла Eons</h3><p>Вместе дают +30% к количеству путевых камней с боссов. Круги и сущности можно пропускать. Используй алтари перед ареной.</p></article>
@@ -39,6 +57,7 @@
 <p>У каждой механики свой запас очков. Выбирай вкладку и отмечай открытые цели. Номера показывают приоритет для HC. Когда путь закрыт, «Следующий» пропустит его до выполнения условия.</p>
 <div id="areas">
 <div id="aTabs" role="group" aria-label="Механика Атласа"></div>
+<p class="muted" hidden id="gBridge">Уже есть дары утробы? <a href="#genesis">Распределить очки Дерева зарождения →</a></p>
 <div class="grid" id="aIntro"></div>
 <div id="aLocks" class="panel"></div>
 <div class="aLayout">
@@ -56,6 +75,62 @@
 <div id="aRows"></div>
 </div></div>
 <p class="muted">Звезда в центре — старт. Нажми узел или строку, чтобы проверить эффект и путь. Если условие ещё не отмечено, открой цель над схемой после выполнения в игре. На развилках первый вариант рекомендован для этого плана. Изменение выбора сохраняется только в этой схеме. <a href="#sources">Источники</a></p>
+</div>
+<div id="genesis">
+<h2>Дерево зарождения</h2>
+<p class="k">The Genesis Tree · Monastery of the Keepers</p>
+<p>Для первого обмена выбери <b>Lavish Wombgift</b> и открой <b>Complete Refinement</b> за 6 очков. Если нужны сферы, выбери один из двух других маршрутов до расхода даров. Перераспределять очки утробы можно бесплатно.</p>
+<div class="grid">
+<article><div class="k">01 · На карте</div><h3>Открой дерево у Эйлит</h3><p>Следуй заданию Keepers of the Flame в Монастыре Хранителей. Проходи Разломы, собирай дары утробы и кровь улья (Hiveblood). В HC сначала расчисти место для отхода при стабилизации.</p></article>
+<article><div class="k">02 · В Атласе</div><h3><a href="#breach">Разлом</a> · № 2 → 4 → 6 → 8</h3><p>№ 2 Breeding Program повышает шанс выбранного дара на 100%. Начни с Lavish. № 4 Diverse Control даёт по 2 очка каждой утробе. № 6 Growing Wealth добавляет 5 валюте, № 8 Exquisite Design даёт 5 амулетам. Номера относятся к схеме Разлома выше.</p></article>
+<article><div class="k">03 · У дерева</div><h3>Сначала открой путь</h3><p>Вставь дар и потрать кровь улья на рождение. Чтобы открыть скрытые узлы, используй дешёвые дары того же типа. Для бижутерии с высокими тирами сохрани дары высокого уровня до настройки пассивок.</p></article>
+</div>
+<h3>Откуда берутся очки</h3>
+<p>За этапы задания каждая из четырёх утроб получает до 8 очков. Начисления ниже складываются. Для открытия скрытых узлов продолжай рождения в выбранной утробе.</p>
+<div class="gJourney">
+<div><b>+2</b> Войти на карту с Breach Hive</div>
+<div><b>+1</b> Пройти первый улей</div>
+<div><b>+1</b> Закрыть Hive Fortress</div>
+<div><b>+2</b> Победить It That Was Tul и It That Was Esh</div>
+<div><b>+2</b> Победить Xesht</div>
+</div>
+<p>С бонусами Атласа максимум у валюты и амулетов — <b>по 15</b> (8 + 2 + 5), у колец и поясов — <b>по 10</b> (8 + 2). Очки нельзя переносить между утробами. До Xesht на валюту можно собрать 13 очков при выполнении остальных условий.</p>
+<div id="gBudget" class="panel" hidden>
+<div class="controls"><label for="gQuest">Очки за задание</label><select id="gQuest"><option value="0">0 · до улья</option><option value="2">2 · карта с ульем</option><option value="3">3 · первый улей</option><option value="4">4 · Hive Fortress</option><option value="6">6 · Tul и Esh</option><option value="8">8 · Xesht</option></select><button id="gImport">Взять отметки Разлома</button></div>
+<div class="controls"><label><input type="checkbox" id="gFour"> № 4 · всем +2</label><label><input type="checkbox" id="gSix"> № 6 · валюте +5</label><label><input type="checkbox" id="gEight"> № 8 · амулетам +5</label></div>
+<output id="gCap" aria-live="polite"></output><small id="gSave"></small>
+</div>
+<h3>Валюта · Lavish Wombgift</h3>
+<p>Выбери одну схему на всю партию. Каждый номер стоит одно очко, включая малые узлы. После развилки иногда нужно вернуться к более раннему номеру. Звезда обозначает утробу. На схеме показаны только нужные узлы.</p>
+<div id="gPlanner" hidden>
+<div id="gTabs" role="group" aria-label="Цель валютной утробы"></div>
+<p id="gSummary"></p>
+<div class="gLayout">
+<div class="panel plot">
+<div class="aTitle"><b id="gCount"></b><span id="gLimit"></span></div>
+<svg id="gMap" aria-label="Порядок прокачки валютной утробы"></svg>
+<div class="legend"><span>● Взято</span><span>◉ Выбрано</span><span>○ В плане</span></div>
+</div>
+<div class="panel">
+<div id="gInfo" aria-live="polite"></div>
+<div class="controls"><button id="gGet">Отметить</button><button id="gNext">К следующему</button><button id="gReset">Сбросить путь</button></div>
+<small id="gHelp"></small><div id="gRows"></div>
+</div>
+</div>
+<p class="muted">Каждый маршрут запоминается отдельно в браузере. При смене цели перераспредели очки в игре.</p>
+</div>
+<p><b>Как читать Surpassing Chance.</b> Пять одинаковых узлов по 20% дают один дополнительный предмет. При 160% получаешь ещё один гарантированно и с шансом 60% второй.</p>
+<div class="callout"><b>Что может испортить результат</b><p>Complete Refinement исключает сферы, Known Value блокирует Divine Orb, Overgrown Greed превращает всю добычу этой утробы в золото. Для Chaos Orb в Selectively Bred укажи Vaal Orb. Отключается выбранная сфера.</p></div>
+<p><b>Как настроить катализаторы под HC.</b> Перед большой партией сравни цены и объём заявок на Currency Exchange. Если хочешь отсечь два дешёвых вида, вместо шагов 14–15 возьми два доступных узла из Rejection of One, Forgo the Flesh и Ignorant to Power у первых развилок. В каждом выбери один ненужный вид. Если сомневаешься, оставь дополнительные катализаторы.</p>
+<h3>Бижутерия и Камень Разлома</h3>
+<p>Числа в карточках показывают кратчайший путь от центра до каждой цели. Учитывай общие малые узлы. Выбирай приоритет до расхода крови улья.</p>
+<div class="grid">
+<article><div class="k">Ornate Wombgift · до 15</div><h3>Амулеты</h3><p><b>6 очков · Forms Beyond Understanding</b> даёт 10% на одну из трёх баз вместе — Lament, Portent или Absent Amulet. Затем бери Increased Absent Amulet Chance и узлы на дополнительные предметы. Удвоение относительного шанса не гарантирует Absent.</p><p>Для докрафта выбирай <b>Empty Feeling</b> под свободный суффикс или <b>Lament No More</b> под префикс. До каждого от центра 5 очков. Для значений в пределах тира пригодятся End of Mourning и Premonition Fulfilled.</p></article>
+<article><div class="k">Signet Wombgift · до 10</div><h3>Кольца</h3><p><b>2 → 4 очка.</b> Otherworldly Clutch даёт 10% на Breach Ring. Дойди до Refined Grip для 5% шанса превратить именно такое кольцо в Refined Breach Ring. Затем выбирай дополнительный предмет или улучшение значений свойств.</p><p>Для чар начни с <b>First Working</b> за 2, затем Natural Weaving за 4 и Overtaken by Power за 7. Последний гарантирует два свойства чар. Это отдельная цель.</p></article>
+<article><div class="k">Banded Wombgift · до 10</div><h3>Пояса</h3><p><b>2 → 4 → 6 очков.</b> Для чар иди от Imperfect Sacrifice к Sorcerer’s Scar и Branded With Hexes. Сначала откроются дополнительные свойства чар, затем одно и два гарантированных. Оставшиеся очки направь на дополнительные предметы.</p><p>Для отдельного крафта <b>Hollow Wailing</b> за 5 очков от центра оставляет выбранный префикс или суффикс свободным. Проверь, хватит ли очков на путь от уже взятых узлов.</p></article>
+<article><div class="k">Revelatory Wombgift · 0</div><h3>Камень Разлома</h3><p>Собери 300 Breach Splinters в Revelatory Wombgift и вырасти Breachstone. У пятой утробы нет пассивок. Камень нужен для раскрытия крепости Разлома.</p><p>Для продвижения к Xesht пройди Hive Colony и забери Breachlord Sac после Tul и Esh. Вернись с ним к The Dreamer в монастыре. В HC выход на босса можно отложить.</p></article>
+</div>
+<p class="muted">Сверка для 1.0.1 · <a href="https://poe2db.tw/ru/Breach">PoE2DB · Разлом</a> · <a href="https://poe2db.tw/us/The_Genesis_Tree">PoE2DB · свойства дерева</a> · <a href="https://poe2db.tw/us/Surpassing_Chance">Surpassing Chance</a> · <a href="https://exilesbase.com/ru/poe2/genesis-tree">Exiles Base · связи и стоимость путей</a> · <a href="https://conquestcapped.com/guides/path-of-exile-2/genesis-tree/">Очки и дары</a> · <a href="https://games.gg/path-of-exile-2/guides/path-of-exile-2-how-to-get-more-genesis-tree-points/">Путь к Xesht</a>. Порядок вложений — рекомендация для HC. Цены не зафиксированы.</p>
 </div>
 <h2 id="biomes">Если выбираешь карту по биому</h2>
 <p>Эти бонусы расходуют очки основного дерева. Кнопки покажут соответствующий узел в схеме из 75 очков.</p>
@@ -173,6 +248,7 @@ function show(i,scroll=false){at=i;if(!matches(i)){el('Query').value='';el('Kind
 function choose(k){
  if(!keys.includes(k))return;
  key=k;plan=plans[k];s=saved[k];at=first()||all().find(i=>!has(i))||1;
+ document.getElementById("gBridge").hidden=k!=="breach";
  const area=document.getElementById('areas');area.style.setProperty('--accent',tones[k][0]);area.style.setProperty('--wash',tones[k][1]);
  el('Query').value='';el('Kind').value='all';
  el('Intro').innerHTML='<article><div class="k">'+plan.en+' · '+(plan.n.length-1)+'</div><h3>'+plan.hub+'</h3><p>'+(k==='expedition'?'За каждого из четырёх боссов цепочки получаешь по шесть очков. Квестовые журналы ведут к островам.':'Проходи карты вокруг этого места. За победу над верховным боссом механики владелец области также получает 3 очка.')+'</p></article><article><div class="k">Первые '+plan.pick+' очк'+(plan.pick===4?'а':'ов')+'</div><h3>'+plan.n[plan.pick][2]+'</h3><p>'+plan.start+'</p></article><article><div class="k">Hardcore</div><h3>Когда остановиться</h3><p>'+plan.safety+'</p></article>';
@@ -233,6 +309,76 @@ el('Bio').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.datas
 function fromHash(){const tab=location.hash.slice(1);if(!keys.includes(tab))return false;choose(tab);document.getElementById('mechanics').scrollIntoView({block:'start',behavior:'instant'});return true}
 window.addEventListener('hashchange',fromHash);
 let last;try{last=localStorage.getItem(prefix+'tab')}catch{}if(!fromHash())choose(keys.includes(last)?last:'abyss');
+const wombPaths={"cat":{"title":"Катализаторы","label":"Для обмена","root":[501,405],"h":485,"summary":"Первые 6 очков откроют Complete Refinement. После двух дублей вернись к № 2 за тремя малыми узлами. Затем возьми катализаторы для самоцветов и дополнительные катализаторы другого типа.","nodes":[[0,494,332,"Шанс дополнительного предмета","Additional Item Chance","Первое очко. Общий вход для всех маршрутов даёт +20% Surpassing Chance на дополнительный предмет."],[1,391,376,"Шанс катализатора","Catalyst Chance","Сверни влево к первому узлу на 15% шанса получить катализатор. Здесь позже возьми три дубля."],[2,296,424,"Шанс катализатора","Catalyst Chance","15% шанса получить катализатор. Иди по нижней ветке влево к Complete Refinement."],[3,209,335,"Шанс катализатора","Catalyst Chance","15% шанса получить катализатор. Иди по нижней ветке влево к Complete Refinement."],[4,129,369,"Шанс катализатора","Catalyst Chance","Ещё 15% шанса на катализатор. Отсюда открываются ветви Complete Refinement и Jewel Catalyst Chance."],[5,132,226,"Завершённая обработка","Complete Refinement","Теперь из Lavish Wombgift рождаются только катализаторы. Можно тратить накопленные дары."],[6,85,146,"Дополнительный шанс продублированного катализатора","Additional Duplicate Catalyst Chance","+30% Surpassing Chance на дополнительный катализатор того же типа."],[6,154,122,"Дополнительный шанс продублированного катализатора","Additional Duplicate Catalyst Chance","+30% Surpassing Chance на дополнительный катализатор того же типа."],[2,333,191,"Дополнительный шанс продублированного катализатора","Additional Duplicate Catalyst Chance","+30% Surpassing Chance на дополнительный катализатор того же типа."],[2,274,271,"Дополнительный шанс продублированного катализатора","Additional Duplicate Catalyst Chance","+30% Surpassing Chance на дополнительный катализатор того же типа."],[2,435,219,"Дополнительный шанс продублированного катализатора","Additional Duplicate Catalyst Chance","+30% Surpassing Chance на дополнительный катализатор того же типа."],[5,53,303,"Шанс катализатора для самоцветов","Jewel Catalyst Chance","4% шанса получить катализатор для самоцветов. Следующая цель — Enhanced Creation."],[12,41,222,"Улучшенное творение","Enhanced Creation","Добавляет 10% шанса получить катализатор для самоцветов."],[4,214,249,"Дополнительный шанс другого катализатора","Additional Different Catalyst Chance","+30% Surpassing Chance на дополнительный катализатор другого типа."],[14,230,159,"Дополнительный шанс другого катализатора","Additional Different Catalyst Chance","+30% Surpassing Chance на дополнительный катализатор другого типа."]]},"div":{"title":"Divine + Chaos","label":"Упор на редкие сферы","root":[310,580],"h":616,"summary":"Иди по стволу до № 8. На десятом очке возьми Nurture Divinity. После № 11 вернись к № 7 и сверни к Chaos Orb. В Selectively Bred запрети Vaal Orb.","nodes":[[0,300,516,"Шанс дополнительного предмета","Additional Item Chance","Первое очко. Общий вход для всех маршрутов даёт +20% Surpassing Chance на дополнительный предмет."],[1,366,467,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[2,304,418,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[3,366,369,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[4,303,320,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[5,261,265,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[6,217,211,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[7,157,165,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[8,112,112,"Повышенный шанс божественной сферы","Increased Divine Orb Chance","Повышает шанс Divine Orb на 50% относительно базового."],[9,158,49,"Взращение божественности","Nurture Divinity","Увеличивает шанс Divine Orb на 100%. Базовая вероятность остаётся низкой."],[9,43,89,"Повышенный шанс божественной сферы","Increased Divine Orb Chance","Повышает шанс Divine Orb на 50% относительно базового."],[7,302,180,"Повышенный шанс сферы хаоса и ваал","Increased Chaos and Vaal Orb Chance","Шансы Chaos Orb и Vaal Orb повышаются на 67% каждый."],[12,302,115,"Селекция","Selectively Bred","Выбери Vaal Orb для исключения. Если исключить Chaos Orb, этот маршрут потеряет смысл."],[13,302,47,"Непредсказуемое производство","Unpredictable Production","При выпадении Chaos Orb или Vaal Orb есть 29% шанса на 3–7 дополнительных сфер того же типа."],[12,380,163,"Повышенный шанс сферы хаоса и ваал","Increased Chaos and Vaal Orb Chance","Второй малый узел на 67%. После запрета Vaal Orb цель здесь — Chaos Orb."]]},"ex":{"title":"Exalted + Divine","label":"Сначала запас Exalted","root":[310,580],"h":616,"summary":"На № 5 сверни вправо. Узлы № 7 и 8 дают больше Exalted Orb при удачном исходе. После № 9 вернись к № 5 и продолжи вверх к Divine Orb. Nurture Divinity будет на 14-м очке.","nodes":[[0,300,516,"Шанс дополнительного предмета","Additional Item Chance","Первое очко. Общий вход для всех маршрутов даёт +20% Surpassing Chance на дополнительный предмет."],[1,366,467,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[2,304,418,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[3,366,369,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[4,303,320,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[5,398,278,"Повышенный шанс сферы возвышения","Increased Exalted Orb Chance","Этот малый узел повышает шанс Exalted Orb на 100%."],[6,463,227,"За цену одного","For the Price of One","Когда рождается Exalted Orb, получаешь дополнительную сферу того же типа."],[7,520,170,"Богатства приносят богатства","Riches Beget Riches","При рождении Exalted Orb есть 15% шанса на десять дополнительных сфер того же типа."],[6,389,202,"Повышенный шанс сферы возвышения","Increased Exalted Orb Chance","Этот малый узел повышает шанс Exalted Orb на 100%."],[5,261,265,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[10,217,211,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[11,157,165,"Шанс дополнительного предмета","Additional Item Chance","+20% Surpassing Chance на дополнительный предмет. Продолжай по основному стволу."],[12,112,112,"Повышенный шанс божественной сферы","Increased Divine Orb Chance","Повышает шанс Divine Orb на 50% относительно базового."],[13,158,49,"Взращение божественности","Nurture Divinity","Увеличивает шанс Divine Orb на 100%. Базовая вероятность остаётся низкой."],[13,43,89,"Повышенный шанс божественной сферы","Increased Divine Orb Chance","Повышает шанс Divine Orb на 50% относительно базового."]]}};
+function initGenesis(paths){
+ const by=id=>document.getElementById('g'+id), routes=Object.keys(paths);
+ const storageKey=prefix+'genesis.v1', bonus=['Four','Six','Eight'];
+ let state={}, persist=true;
+ try{state=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{persist=false}
+ let tab=routes.includes(state.tab)?state.tab:'cat', at=1;
+ const done=Object.fromEntries(routes.map(k=>[k,Number.isInteger(state.done?.[k])&&state.done[k]>=0&&state.done[k]<=15?state.done[k]:0]));
+ by('Quest').value=[0,2,3,4,6,8].includes(state.q)?String(state.q):'0';
+ function importAtlas(){bonus.forEach((k,j)=>by(k).checked=saved.breach.mark.has([4,6,8][j]))}
+ if(Array.isArray(state.b))bonus.forEach((k,j)=>by(k).checked=state.b[j]===true);else importAtlas();
+ function syncBudget(){
+  const common=+by('Quest').value+(by('Four').checked?2:0);
+  const currency=common+(by('Six').checked?5:0), amulets=common+(by('Eight').checked?5:0);
+  by('Cap').textContent='Валюта '+currency+'/15 · Амулеты '+amulets+'/15 · Кольца '+common+'/10 · Пояса '+common+'/10';
+  return currency
+ }
+ function remember(){
+  try{localStorage.setItem(storageKey,JSON.stringify({tab,done,q:+by('Quest').value,b:bonus.map(k=>by(k).checked)}))}catch{persist=false}
+ }
+ function paintWomb(limit){
+  const p=paths[tab], pts=[p.root,...p.nodes.map(n=>n.slice(1,3))];
+  let svg='', boxes='';
+  for(let j=1;j<=15;j++){
+    const [prev,x,y]=p.nodes[j-1], [a,b]=pts[prev];
+    svg+='<path d="M'+a+' '+b+'L'+x+' '+y+'" stroke="'+(j===at?'#e6be7e':j<=done[tab]?'#78c2aa':'#466564')+'" stroke-width="4"/>';
+  }
+  svg+='<text x="'+p.root[0]+'" y="'+(p.root[1]+7)+'" text-anchor="middle" fill="#efce8f" style="font-size:33px">★</text>';
+  p.nodes.forEach(([prev,x,y,ru,en],idx)=>{
+    const i=idx+1, on=i===at, took=i<=done[tab], title=num(i)+' · '+ru+' / '+en;
+    const col=on?'#efce8f':took?'#84dabc':i<=limit?'#b1c9c3':'#66837f';
+    svg+='<g class="pt" tabindex="0" data-step="'+i+'" role="button" aria-label="'+esc(title)+'" transform="translate('+x+' '+y+')"><title>'+esc(title)+'</title><circle r="23" fill="'+(on?'#efce8f':took?'#204f44':'#152729')+'" stroke="'+col+'" stroke-width="3"/><text y="7" text-anchor="middle" fill="'+(on?'#112020':'#f5f6f0')+'">'+i+'</text></g>';
+    boxes+='<button data-step="'+i+'" aria-current="'+(on?'step':'false')+'" aria-pressed="'+took+'"><b>'+num(i)+(took?' ✓':'')+'</b><span>'+esc(ru)+'<small>'+esc(en)+'</small></span></button>';
+  });
+  by('Map').setAttribute('viewBox','0 0 560 '+p.h);by('Map').innerHTML=svg;
+  const rows=by('Rows');rows.innerHTML=boxes;
+  const selected=rows.querySelector('[aria-current="step"]');
+  if(selected)rows.scrollTop=Math.max(0,selected.offsetTop-(rows.clientHeight-selected.offsetHeight)/2)
+ }
+ function update(){
+  const p=paths[tab],limit=syncBudget(),got=done[tab];
+  by('Tabs').innerHTML=routes.map(k=>'<button data-route="'+k+'" aria-pressed="'+(k===tab)+'"><b>'+paths[k].title+'</b><small>'+paths[k].label+'</small></button>').join('');
+  by('Summary').textContent=p.summary;
+  const [prev,x,y,ru,en,tip]=p.nodes[at-1];
+  by('Count').textContent='Отмечено '+got+' из 15';
+  by('Limit').textContent='По расчёту доступно '+limit;
+  by('Info').innerHTML='<div class="k">Шаг '+at+' / 15 · '+(prev?'от № '+prev:'от старта')+'</div><h3>'+esc(ru)+'</h3><small>'+esc(en)+'</small><p>'+esc(tip)+'</p>';
+  by('Next').textContent=got===15?'Путь завершён':'К шагу '+(got+1);by('Next').disabled=got===15;
+  by('Get').disabled=at===got;by('Get').textContent=at===got?'Отмечено':at<got?'Оставить '+at+' очк.':at===1?'Отметить № 1':'Отметить 1–'+at;
+  by('Help').textContent=(at>limit?'По расчёту для шага не хватает '+(at-limit)+' очк. ':'')+'Для планирования можно отмечать шаги заранее.';
+  by('Save').textContent=persist?'План хранится в браузере. Кнопка выше копирует № 4, 6 и 8 из схемы Разлома.':'Хранилище недоступно. Отметки действуют до закрытия страницы.';
+  paintWomb(limit)
+ }
+ function pick(i){if(i<1||i>15||!Number.isInteger(i))return;at=i;update()}
+ function advance(){pick(Math.min(done[tab]+1,15))}
+ by('Get').onclick=()=>{done[tab]=at;remember();advance()};
+ by('Next').onclick=advance;
+ by('Reset').onclick=()=>{if(done[tab]&&!confirm('Сбросить отметки только для «'+paths[tab].title+'»?'))return;done[tab]=0;remember();advance()};
+ by('Tabs').onclick=e=>{const k=e.target.closest('[data-route]')?.dataset.route;if(!routes.includes(k))return;tab=k;remember();advance();by('Tabs').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+ by('Budget').onchange=e=>{
+  if(e.target===by('Four')&&!by('Four').checked)by('Six').checked=by('Eight').checked=false;
+  if(by('Six').checked||by('Eight').checked)by('Four').checked=true;
+  remember();update()
+ };
+ by('Import').onclick=()=>{importAtlas();remember();update()};
+ by('Map').onclick=by('Rows').onclick=e=>{const i=e.target.closest('[data-step]')?.dataset.step;if(i)pick(+i)};
+ by('Map').onkeydown=e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.step){e.preventDefault();pick(+e.target.dataset.step);by('Map').querySelector('[data-step="'+at+'"]')?.focus()}};
+ by('Budget').hidden=false;by('Planner').hidden=false;advance()
+}
+initGenesis(wombPaths);
 })();
 </script>
 </body></html>
